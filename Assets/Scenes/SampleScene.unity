@@ -763,7 +763,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MazeBuilder
   cellSize: 3
   wallHeight: 3.5
-  wallMaterial: {fileID: 0}
+  wallMaterial: {fileID: 2100000, guid: dd8b6f098c02cb048990468ecc25d22c, type: 2}
 --- !u!4 &1019751744
 Transform:
   m_ObjectHideFlags: 0
