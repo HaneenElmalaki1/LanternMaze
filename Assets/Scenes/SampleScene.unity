@@ -616,6 +616,7 @@ GameObject:
   - component: {fileID: 890486381}
   - component: {fileID: 890486383}
   - component: {fileID: 890486382}
+  - component: {fileID: 890486384}
   m_Layer: 0
   m_Name: Lantern
   m_TagString: Untagged
@@ -732,6 +733,21 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!114 &890486384
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 890486380}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4234758beed63514282dd8fdf12d7565, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LanternFlicker
+  baseIntensity: 3
+  flickerAmount: 1.2
+  flickerSpeed: 3
 --- !u!1 &1019751742
 GameObject:
   m_ObjectHideFlags: 0
