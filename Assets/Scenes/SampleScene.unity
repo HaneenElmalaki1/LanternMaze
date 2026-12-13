@@ -130,6 +130,7 @@ GameObject:
   - component: {fileID: 10849747}
   - component: {fileID: 10849746}
   - component: {fileID: 10849748}
+  - component: {fileID: 10849749}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -178,6 +179,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CrystalCounter
   totalCrystals: 5
+--- !u!114 &10849749
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 10849745}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfbb8ed35ef060748a50d5566c80200b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EndScreen
+  exitX: 61.5
 --- !u!1 &264130220
 GameObject:
   m_ObjectHideFlags: 0
