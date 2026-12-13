@@ -5,8 +5,9 @@ public class MazeBuilder : MonoBehaviour
     public float cellSize = 3f;
     public float wallHeight = 3.5f;
     public Material wallMaterial;
+    public GameObject crystalPrefab;
 
-    // # = wall, . = path, S = start, C = crystal (later), G = gate
+    // # = wall, . = path, S = start, C = crystal, G = gate
     string[] map =
     {
         "#####################",
@@ -33,7 +34,6 @@ public class MazeBuilder : MonoBehaviour
     };
 
     // Cells (column, row) where a decorative stone pillar is placed.
-    // All of them are open path cells in the map above.
     Vector2Int[] pillarCells =
     {
         new Vector2Int(5, 3),
@@ -60,6 +60,9 @@ public class MazeBuilder : MonoBehaviour
     {
         GameObject walls = new GameObject("Walls");
         walls.transform.parent = transform;
+
+        GameObject crystals = new GameObject("Crystals");
+        crystals.transform.parent = transform;
 
         for (int row = 0; row < map.Length; row++)
         {
@@ -91,6 +94,12 @@ public class MazeBuilder : MonoBehaviour
                 {
                     PlacePlayer(pos);
                 }
+                else if (c == 'C' && crystalPrefab != null)
+                {
+                    GameObject crystal = Instantiate(crystalPrefab, pos + new Vector3(0f, 1f, 0f), crystalPrefab.transform.rotation);
+                    crystal.name = "Crystal";
+                    crystal.transform.parent = crystals.transform;
+                }
             }
         }
     }
@@ -107,8 +116,6 @@ public class MazeBuilder : MonoBehaviour
             GameObject pillar = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
             pillar.name = "Pillar";
             pillar.transform.parent = pillars.transform;
-
-            // A Unity cylinder is 2 units tall at scale 1, so half the height is used for Y scale.
             pillar.transform.position = pos + new Vector3(0f, wallHeight / 2f, 0f);
             pillar.transform.localScale = new Vector3(0.8f, wallHeight / 2f, 0.8f);
 

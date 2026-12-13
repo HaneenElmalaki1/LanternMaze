@@ -825,6 +825,7 @@ MonoBehaviour:
   cellSize: 3
   wallHeight: 3.5
   wallMaterial: {fileID: 2100000, guid: dd8b6f098c02cb048990468ecc25d22c, type: 2}
+  crystalPrefab: {fileID: 3756763827643893812, guid: b17f7b7f190fd314894493d19e4ea05c, type: 3}
 --- !u!4 &1019751744
 Transform:
   m_ObjectHideFlags: 0
