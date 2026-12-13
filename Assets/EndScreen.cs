@@ -37,7 +37,7 @@ public class EndScreen : MonoBehaviour
 
         if (player != null && player.position.x > exitX)
         {
-            EndGame("YOU WIN!");
+            EndGame("YOU ESCAPED!");
         }
         else if (elapsed >= timeLimit)
         {
@@ -66,7 +66,7 @@ public class EndScreen : MonoBehaviour
         style.fontSize = Screen.height / 8;
         style.fontStyle = FontStyle.Bold;
         style.alignment = TextAnchor.MiddleCenter;
-        style.normal.textColor = (message == "YOU WIN!") ? Color.yellow : Color.red;
+        style.normal.textColor = (message == "YOU ESCAPED!") ? Color.yellow : Color.red;
 
         GUI.Box(new Rect(0, 0, Screen.width, Screen.height), "");
         GUI.Label(new Rect(0, 0, Screen.width, Screen.height), message, style);
