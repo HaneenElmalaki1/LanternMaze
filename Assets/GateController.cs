@@ -4,6 +4,7 @@ public class GateController : MonoBehaviour
 {
     public float openSpeed = 1.5f;
     public float openDistance = 4f;
+    public int crystalsNeeded = 5;
 
     Vector3 closedPos;
     Vector3 openPos;
@@ -22,8 +23,8 @@ public class GateController : MonoBehaviour
 
     void Update()
     {
-        // Test key only. Later the crystals will open the gate instead.
-        if (Input.GetKeyDown(KeyCode.O))
+        // The gate opens when the player has collected enough crystals
+        if (CrystalPickup.collected >= crystalsNeeded)
         {
             Open();
         }
