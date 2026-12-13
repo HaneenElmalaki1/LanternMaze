@@ -32,9 +32,21 @@ public class MazeBuilder : MonoBehaviour
         "#####################",
     };
 
+    // Cells (column, row) where a decorative stone pillar is placed.
+    // All of them are open path cells in the map above.
+    Vector2Int[] pillarCells =
+    {
+        new Vector2Int(5, 3),
+        new Vector2Int(9, 7),
+        new Vector2Int(13, 11),
+        new Vector2Int(5, 11),
+        new Vector2Int(11, 17),
+    };
+
     void Start()
     {
         BuildMaze();
+        BuildPillars();
         PlaceFloor();
     }
 
@@ -79,6 +91,30 @@ public class MazeBuilder : MonoBehaviour
                 {
                     PlacePlayer(pos);
                 }
+            }
+        }
+    }
+
+    void BuildPillars()
+    {
+        GameObject pillars = new GameObject("Pillars");
+        pillars.transform.parent = transform;
+
+        foreach (Vector2Int cell in pillarCells)
+        {
+            Vector3 pos = CellToWorld(cell.x, cell.y);
+
+            GameObject pillar = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+            pillar.name = "Pillar";
+            pillar.transform.parent = pillars.transform;
+
+            // A Unity cylinder is 2 units tall at scale 1, so half the height is used for Y scale.
+            pillar.transform.position = pos + new Vector3(0f, wallHeight / 2f, 0f);
+            pillar.transform.localScale = new Vector3(0.8f, wallHeight / 2f, 0.8f);
+
+            if (wallMaterial != null)
+            {
+                pillar.GetComponent<Renderer>().material = wallMaterial;
             }
         }
     }
