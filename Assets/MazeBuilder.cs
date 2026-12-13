@@ -68,6 +68,12 @@ public class MazeBuilder : MonoBehaviour
                     {
                         wall.GetComponent<Renderer>().material = wallMaterial;
                     }
+
+                    if (c == 'G')
+                    {
+                        wall.GetComponent<Renderer>().material.SetColor("_BaseColor", new Color(1f, 0.8f, 0.3f));
+                        wall.AddComponent<GateController>();
+                    }
                 }
                 else if (c == 'S')
                 {
